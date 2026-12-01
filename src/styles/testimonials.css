@@ -28,6 +28,17 @@
   font-style: italic;
 }
 
+/* ---- Featured quotes (top of page) ---- */
+
+.featured-quotes {
+  max-width: var(--content-width);
+  margin-bottom: 3rem;
+}
+
+.featured-quotes blockquote {
+  margin: 0 0 1.75rem;
+}
+
 /* ---- What Shifts: themed groups ---- */
 
 .theme-group {
@@ -86,7 +97,7 @@
 
 .feeling-list {
   max-width: var(--content-width);
-  margin: 0 auto 4rem;
+  margin: 0 auto;
   padding-left: 0;
   list-style: none;
   text-align: left;
@@ -108,14 +119,7 @@
   color: var(--sage);
 }
 
-.client-quote {
-  max-width: var(--content-width);
-  margin: 4rem auto;
-}
 
-.client-quote blockquote {
-  margin: 0;
-}
 
 /* ---- Call to action strip ---- */
 
