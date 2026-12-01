@@ -3,8 +3,8 @@
  * Section backgrounds (.surface-*), headings, .dot-list, .cta-button,
  * .section-rule and the waitlist form fields (.site-form) come from the global classes.
  *
- * Color rhythm down the page: cream note -> linen Wake Up Call -> cream pause
- * -> charcoal Re-Membership -> cream waitlist.
+ * Color rhythm down the page: cream note -> charcoal pause -> linen 'Two Ways' cards
+ * -> (opened) cream Wake Up Call -> charcoal Re-Membership -> cream waitlist.
  */
 
 /* Keep jump links from tucking the section title under the fixed header. */
@@ -45,21 +45,17 @@
 }
 
 .community-note .community-note__signature {
-  margin: 2rem 0 1.25rem;
+  margin: 2rem 0 0;
   color: var(--deep-terracotta);
   font-family: var(--font-serif);
   font-size: 1.6rem;
   font-style: italic;
 }
 
-.community-note__rule {
-  margin: 0 auto;
-}
-
 /* ---- Two Ways to Join Me: side-by-side overview cards ---- */
 
-.community-ways {
-  margin-top: clamp(3rem, 6vw, 4.5rem);
+.community-ways-section {
+  padding: clamp(3.5rem, 7vw, 5rem) 0;
 }
 
 .community-ways__grid {
@@ -192,7 +188,8 @@
   margin: clamp(2.25rem, 4.5vw, 3rem) auto 0;
   padding: clamp(1.75rem, 4vw, 2.5rem);
   border-radius: 0.75rem;
-  background: var(--cream);
+  background: var(--white);
+  border: var(--border-subtle);
   box-shadow: var(--shadow-soft);
 }
 
@@ -255,16 +252,15 @@
 /* ---- Breathing moment ---- */
 
 .community-pause {
-  border-top: var(--divider);
   padding: clamp(4rem, 9vw, 6.5rem) 1.5rem;
   text-align: center;
 }
 
 .community-pause .community-pause__text {
   margin-block: 0;
-  color: var(--deep-terracotta);
+  color: var(--desert-sand);
   font-family: var(--font-serif);
-  max-width: 22ch;
+  max-width: 32ch;
   margin-inline: auto;
   font-size: clamp(2rem, 4.5vw, 3rem);
   font-style: italic;
