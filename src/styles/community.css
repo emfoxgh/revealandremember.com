@@ -1,7 +1,10 @@
 /*
  * Community page only (src/pages/community.astro).
- * Sections, headings, .card, .dot-list, .cta-button and the waitlist form
- * fields (.site-form) come from the global classes.
+ * Section backgrounds (.surface-*), headings, .dot-list, .cta-button,
+ * .section-rule and the waitlist form fields (.site-form) come from the global classes.
+ *
+ * Color rhythm down the page: cream note -> sand Wake Up Call -> cream pause
+ * -> charcoal Re-Membership -> cream waitlist.
  */
 
 /* Keep jump links from tucking the section title under the fixed header. */
@@ -9,121 +12,182 @@
   scroll-margin-top: var(--header-height);
 }
 
-/* ---- Intro ---- */
-
-.community-intro p {
-  margin: 0 0 1.1rem;
-}
-
-.community-intro .community-intro__closing {
-  margin: 1.75rem 0 0;
-  color: var(--deep-terracotta);
-  font-family: var(--font-serif);
-  font-size: var(--text-quote);
-  font-style: italic;
-  line-height: 1.35;
-}
-
-/* Two cards that jump down to each offering. */
-.community-paths {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 1.5rem;
-  margin-top: clamp(2.5rem, 5vw, 3.5rem);
-}
-
-.community-paths .card-link {
-  display: block;
-}
-
-.community-path {
-  height: 100%;
-  padding: 1.75rem 1.75rem 1.5rem;
-}
-
-.community-path .text-eyebrow {
-  margin: 0 0 0.4rem;
-}
-
-.community-path .heading-card {
-  margin: 0 0 0.6rem;
-}
-
-.community-path p {
-  margin: 0 0 1rem;
-}
-
-.community-path__more {
+/* Small uppercase label above a section title (smaller than .text-eyebrow). */
+.community-label {
+  margin: 0 0 0.5rem;
   color: var(--burnt-orange);
   font-size: var(--text-xs);
-  letter-spacing: var(--tracking-wide);
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
 }
 
-/* ---- Shared section pieces ---- */
-
-.community-page .text-eyebrow {
-  margin: 0 0 0.4rem;
+.community-label--light {
+  color: var(--desert-sand);
+  opacity: 0.85;
 }
 
 .community-page .heading-section {
   margin: 0;
 }
 
-.community-tagline {
-  margin: 0.4rem 0 1.75rem;
-  color: var(--moss);
+/* ---- Intro: a short personal note ---- */
+
+.community-note {
+  max-width: 640px;
+  text-align: center;
+}
+
+.community-note p {
+  margin: 0 0 1.25rem;
+  font-size: var(--text-lead);
+  line-height: var(--leading-body-lg);
+}
+
+.community-note .community-note__signature {
+  margin: 2rem 0 1.25rem;
+  color: var(--deep-terracotta);
+  font-family: var(--font-serif);
+  font-size: 1.6rem;
+  font-style: italic;
+}
+
+.community-note__rule {
+  margin: 0 auto;
+}
+
+/* ---- Wake Up Call (sand) ---- */
+
+.community-wuc {
+  padding: clamp(3.5rem, 7vw, 5.5rem) 0;
+}
+
+.community-wuc__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(2.5rem, 6vw, 5rem);
+  align-items: center;
+}
+
+.community-wuc__tagline {
+  margin: 0.5rem 0 2rem;
+  color: var(--charcoal);
   font-family: var(--font-serif);
   font-size: var(--text-lead);
   font-style: italic;
 }
 
-.community-lines p {
+/* The flyer's opening lines, set large in the serif like poetry. */
+.community-poem p {
   margin: 0 0 1.1rem;
+  color: var(--deep-terracotta);
+  font-family: var(--font-serif);
+  font-size: clamp(1.45rem, 2.4vw, 1.8rem);
+  line-height: 1.4;
 }
 
-.community-lines--narrow {
-  max-width: var(--narrow-width);
-  margin: 0 auto;
+.community-wuc__fit {
+  padding: clamp(1.75rem, 4vw, 2.5rem);
+  border-radius: 0.75rem;
+  background: rgba(255, 248, 240, 0.55);
 }
 
-/* ---- Wake Up Call ---- */
-
-.community-page #wake-up-call .heading-card {
-  margin: 2.5rem 0 0;
+.community-wuc__fit .heading-card {
+  margin: 0;
 }
 
-.community-fit {
+.community-wuc__fit .dot-list {
   margin-top: 1.25rem;
 }
 
+.community-wuc__fit .dot-list li {
+  font-size: var(--text-body);
+}
+
 .community-cta {
-  margin-top: 2.75rem;
+  margin-top: clamp(2.5rem, 5vw, 3.5rem);
 }
 
 .community-cta .community-cta__note {
   max-width: 30rem;
   margin: 1rem auto 0;
-  color: var(--moss);
+  color: var(--charcoal);
   font-size: var(--text-sm);
   font-style: italic;
 }
 
-/* ---- Re-Membership tiers ---- */
+/* ---- Breathing moment ---- */
+
+.community-pause {
+  padding: clamp(4rem, 9vw, 6.5rem) 1.5rem;
+  text-align: center;
+}
+
+.community-pause .community-pause__text {
+  margin: 0;
+  color: var(--deep-terracotta);
+  font-family: var(--font-serif);
+  font-size: clamp(2.4rem, 6vw, 3.8rem);
+  font-style: italic;
+  font-weight: 400;
+  line-height: 1.1;
+}
+
+/* ---- Re-Membership (charcoal) ---- */
+
+.community-rm {
+  padding: clamp(3.5rem, 7vw, 5.5rem) 0;
+}
+
+.community-rm .community-rm__intro {
+  max-width: 40rem;
+  margin: 1.25rem auto 0;
+  opacity: 0.9;
+  font-size: var(--text-body-lg);
+  line-height: var(--leading-body-lg);
+}
 
 .community-tiers {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 1.5rem;
+  gap: 1.75rem;
+  max-width: 920px;
+  margin: clamp(2.5rem, 5vw, 3.5rem) auto 0;
   align-items: start;
-  margin-top: 2.5rem;
 }
 
 .community-tier {
-  padding: 2rem 1.9rem;
+  position: relative;
+  padding: 2.25rem 2rem 1.75rem;
+  border-radius: 0.75rem;
+  background: var(--cream);
+  color: var(--charcoal);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.25);
+}
+
+/* Cards sit on the dark section, so set their text back to charcoal. */
+.community-tier p,
+.community-tier dd {
+  color: var(--charcoal);
 }
 
 .community-tier--featured {
-  border-left-color: var(--deep-terracotta);
+  border-top: var(--border-accent);
+}
+
+.community-tier .community-tier__badge {
+  position: absolute;
+  top: 0;
+  right: 1.5rem;
+  margin: 0;
+  padding: 0.35rem 0.8rem;
+  border-radius: 0 0 0.4rem 0.4rem;
+  background: var(--burnt-orange);
+  color: var(--cream);
+  font-size: 0.68rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
 }
 
 .community-tier .heading-card {
@@ -131,7 +195,7 @@
 }
 
 .community-tier .community-tier__price {
-  margin: 0.35rem 0 1.5rem;
+  margin: 0.4rem 0 1.5rem;
   color: var(--moss);
   font-size: var(--text-sm);
 }
@@ -139,93 +203,132 @@
 .community-tier__price span {
   color: var(--burnt-orange);
   font-family: var(--font-serif);
-  font-size: 2.2rem;
+  font-size: 2.6rem;
   font-weight: 500;
+  line-height: 1;
 }
 
 .community-tier .community-tier__includes {
-  margin: 0 0 1.25rem;
+  margin: 0 0 0.75rem;
+  font-family: var(--font-serif);
+  font-size: var(--text-lead);
   font-style: italic;
 }
 
-.community-features,
-.community-features ul {
+/* Short feature names with a check mark. */
+.community-checks {
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
-.community-features > li {
-  padding: 1rem 0;
+.community-checks li {
+  position: relative;
+  padding: 0.65rem 0 0.65rem 1.9rem;
+  border-top: var(--divider);
+  font-size: var(--text-sm);
+  font-weight: 400;
+}
+
+.community-checks li:first-child {
+  border-top: 0;
+}
+
+.community-checks li::before {
+  content: "";
+  position: absolute;
+  left: 0.2rem;
+  top: 0.95rem;
+  width: 0.4rem;
+  height: 0.75rem;
+  border: solid var(--burnt-orange);
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+
+/* "See details": the longer descriptions, tucked away until tapped. */
+.community-details {
+  margin-top: 1rem;
   border-top: var(--divider);
 }
 
-.community-features strong,
-.community-features span {
-  display: block;
+.community-details summary {
+  padding-top: 1rem;
+  color: var(--burnt-orange);
+  font-size: var(--text-xs);
+  font-weight: 500;
+  letter-spacing: var(--tracking-wider);
+  text-transform: uppercase;
+  cursor: pointer;
+  list-style: none;
 }
 
-.community-features strong {
-  margin-bottom: 0.25rem;
+.community-details summary::-webkit-details-marker {
+  display: none;
+}
+
+.community-details summary::after {
+  content: " +";
+}
+
+.community-details[open] summary::after {
+  content: " –";
+}
+
+.community-details summary:focus-visible {
+  outline: var(--focus-ring);
+  outline-offset: 4px;
+}
+
+.community-details dl {
+  margin: 1rem 0 0;
+}
+
+.community-details dt {
+  margin-top: 1rem;
   color: var(--deep-terracotta);
   font-weight: 500;
+  font-size: var(--text-sm);
 }
 
-.community-features span,
-.community-features ul li {
+.community-details dd {
+  margin: 0.25rem 0 0;
   font-size: var(--text-sm);
   font-weight: 300;
   line-height: 1.65;
 }
 
-.community-features ul {
-  margin-top: 0.5rem;
-}
-
-.community-features ul li {
-  position: relative;
-  padding-left: 1.1rem;
-  margin-top: 0.35rem;
-}
-
-.community-features ul li::before {
-  content: "";
-  position: absolute;
-  left: 0.1rem;
-  top: 0.65em;
-  width: 0.35rem;
-  height: 0.35rem;
-  border-radius: 50%;
-  background: var(--burnt-orange);
-}
-
-/* ---- Re-Membership waitlist ---- */
+/* ---- Re-Membership waitlist (cream) ---- */
 
 .community-waitlist {
-  max-width: 640px;
-  margin: 3rem auto 0;
-  padding: clamp(1.75rem, 4vw, 2.5rem);
-}
-
-.community-waitlist .heading-card {
-  margin: 0 0 0.5rem;
+  max-width: 680px;
 }
 
 .community-waitlist .community-waitlist__intro {
-  margin: 0 0 1.75rem;
-  font-size: var(--text-sm);
+  margin: 1rem 0 2.25rem;
+  font-size: var(--text-body-lg);
+  line-height: var(--leading-body-lg);
+}
+
+.community-waitlist__row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0 1.25rem;
 }
 
 @media (max-width: 900px) {
-  .community-paths,
+  .community-wuc__grid,
   .community-tiers {
     grid-template-columns: 1fr;
   }
 }
 
-@media (max-width: 520px) {
-  .community-tier,
-  .community-path {
-    padding: 1.5rem 1.25rem;
+@media (max-width: 600px) {
+  .community-waitlist__row {
+    grid-template-columns: 1fr;
+  }
+
+  .community-tier {
+    padding: 2.25rem 1.35rem 1.5rem;
   }
 }

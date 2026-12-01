@@ -8,46 +8,53 @@ import '../styles/community.css';
 const { web3FormsAccessKey } = site.contact;
 const { wakeUpCallWaitlistUrl } = site.community;
 
-const basicFeatures = [
+const tiers = [
   {
-    title: 'A Monthly Contemplation',
-    text: 'A short audio exploring the month’s theme and how to open it up more in your life.'
-  },
-  {
-    title: 'A Monthly Meditation',
-    text: 'A short audio practice you can return to daily, to embody this opening and integrate it into your being.'
-  },
-  {
-    title: 'A Monthly Astrology Update',
-    text: 'A detailed video “weather forecast” on what’s happening in the sky and how it may be affecting you, with Delilah Abaya, master astrologer.'
-  },
-  {
-    title: 'New Moon & Full Moon Energy Updates',
-    text: 'Two brief videos each month on the energetics of the New Moon and Full Moon, and how to work with them, with Delilah Abaya.'
-  },
-  {
-    title: 'The R&R Telegram Community',
-    text: 'Perhaps the most special part of this offering:',
-    subItems: [
-      'A channel with my ongoing spontaneous teachings, transmissions, guidance, support and updates',
-      'A channel to connect with other like-minded women navigating similar transitions and challenges',
-      'A Q&A channel to ask your questions and receive guidance from me and the community'
+    name: 'Basic',
+    price: '$15',
+    includes: undefined,
+    features: [
+      {
+        title: 'A Monthly Contemplation',
+        text: 'A short audio exploring the month’s theme and how to open it up more in your life.'
+      },
+      {
+        title: 'A Monthly Meditation',
+        text: 'A short audio practice you can return to daily, to embody this opening and integrate it into your being.'
+      },
+      {
+        title: 'A Monthly Astrology Update',
+        text: 'A detailed video “weather forecast” on what’s happening in the sky and how it may be affecting you, with Delilah Abaya, master astrologer.'
+      },
+      {
+        title: 'New Moon & Full Moon Energy Updates',
+        text: 'Two brief videos each month on the energetics of the New Moon and Full Moon, and how to work with them, with Delilah Abaya.'
+      },
+      {
+        title: 'The R&R Telegram Community',
+        text: 'Perhaps the most special part of this offering: a channel with my ongoing teachings, transmissions, guidance and updates; a channel to connect with like-minded women navigating similar transitions; and a Q&A channel to ask questions and receive guidance from me and the community.'
+      }
     ]
-  }
-];
-
-const advancedFeatures = [
-  {
-    title: 'Live Weekly Calls',
-    text: 'Gatherings dedicated to connection, presence, meditation and embodiment. They may include Q&A, spot coaching, guided practices, open sharing and more, shaped each week by what the group is needing and desiring.'
   },
   {
-    title: 'Weekly Call Recordings',
-    text: 'For the weeks you can’t make it live.'
-  },
-  {
-    title: 'Quarterly Astrology Live Workshop',
-    text: '“What will this season bring?”'
+    name: 'Advanced',
+    price: '$44',
+    label: 'Most Connected',
+    includes: 'Everything in Basic, plus:',
+    features: [
+      {
+        title: 'Live Weekly Calls',
+        text: 'Gatherings dedicated to connection, presence, meditation and embodiment. They may include Q&A, spot coaching, guided practices, open sharing and more, shaped each week by what the group is needing and desiring.'
+      },
+      {
+        title: 'Weekly Call Recordings',
+        text: 'For the weeks you can’t make it live.'
+      },
+      {
+        title: 'Quarterly Astrology Live Workshop',
+        text: '“What will this season bring?”'
+      }
+    ]
   }
 ];
 ---
@@ -58,63 +65,48 @@ const advancedFeatures = [
 >
   <div class="community-page">
     <main id="main-content">
-      <PageHeader title="Community" subtitle="A space to feel held, welcomed, received and guided." />
+      <PageHeader title="Community" subtitle="A place to reveal your true essence and remember who you truly are." />
 
-      <section class="section surface-base prose-lg" aria-labelledby="community-intro-title">
-        <div class="section-inner section-inner--narrow">
+      <!-- Intro: a short personal note -->
+      <section class="section surface-base" aria-labelledby="community-intro-title">
+        <div class="section-inner community-note">
           <h2 id="community-intro-title" class="sr-only">Why I created these spaces</h2>
-          <div class="community-intro">
-            <p>Early in my awakening journey, all I wanted, all I needed, was a space with people who felt like home.</p>
-            <p>Throughout my journey, aligned group spaces have been perhaps the biggest asset to my personal growth.</p>
-            <p>
-              With this in mind, I wanted to create spaces you can plug into. Spaces where you feel held,
-              welcomed, received and guided.
-            </p>
-            <p class="community-intro__closing">A place to reveal your true essence and remember who you truly are.</p>
-          </div>
-        </div>
-
-        <div class="section-inner">
-          <div class="community-paths">
-            <a class="card-link" href="#wake-up-call">
-              <article class="card community-path">
-                <p class="text-eyebrow">8-Week Group</p>
-                <h3 class="heading-card">Wake Up Call</h3>
-                <p>Focused support for when your life looks right but feels wrong, and you want to hear your own knowing again.</p>
-                <span class="community-path__more">Learn more &darr;</span>
-              </article>
-            </a>
-            <a class="card-link" href="#re-membership">
-              <article class="card community-path">
-                <p class="text-eyebrow">Monthly Membership &middot; Coming Soon</p>
-                <h3 class="heading-card">Re-Membership</h3>
-                <p>Ongoing practices, astrology and community, at your own pace, with the option of weekly live calls.</p>
-                <span class="community-path__more">Learn more &darr;</span>
-              </article>
-            </a>
-          </div>
+          <p>Early in my awakening journey, all I wanted, all I needed, was a space with people who felt like home.</p>
+          <p>Throughout my journey, aligned group spaces have been perhaps the biggest asset to my personal growth.</p>
+          <p>
+            With this in mind, I wanted to create spaces you can plug into. Spaces where you feel held,
+            welcomed, received and guided.
+          </p>
+          <p class="community-note__signature">With love, Emily</p>
+          <div class="section-rule community-note__rule" aria-hidden="true"></div>
         </div>
       </section>
 
-      <section id="wake-up-call" class="section surface-alt prose-lg community-anchor" aria-labelledby="wake-up-call-title">
-        <div class="section-inner section-inner--narrow">
-          <p class="text-eyebrow text-center">An 8-Week Recurring Group</p>
-          <h2 id="wake-up-call-title" class="heading-section text-center">Wake Up Call</h2>
-          <p class="community-tagline text-center">For the woman whose life looks right but feels wrong</p>
+      <!-- Wake Up Call -->
+      <section id="wake-up-call" class="section surface-sand community-anchor community-wuc" aria-labelledby="wake-up-call-title">
+        <div class="section-inner">
+          <div class="community-wuc__grid">
+            <div class="community-wuc__story">
+              <p class="community-label">An 8-Week Recurring Group</p>
+              <h2 id="wake-up-call-title" class="heading-section">Wake Up Call</h2>
+              <p class="community-wuc__tagline">For the woman whose life looks right but feels wrong</p>
+              <div class="community-poem">
+                <p>You have built a beautiful life.<br />And yet something feels… off.</p>
+                <p>This is your invitation to wake up to the truth that’s already inside of you.</p>
+                <p>Let’s clear the noise and tune your ear so you can hear yourself again.</p>
+              </div>
+            </div>
 
-          <div class="community-lines text-center">
-            <p>You have built a beautiful life.<br />And yet something feels… off.</p>
-            <p>This is your invitation to wake up to the truth that’s already inside of you.</p>
-            <p>You already know.<br />Let’s clear the noise and tune your ear so you can hear yourself again.</p>
+            <div class="community-wuc__fit">
+              <h3 class="heading-card">This is for you if…</h3>
+              <ul class="dot-list">
+                <li>You’re in a long-term relationship, and something feels off, but you can’t tell whether it’s the relationship, you, or something else.</li>
+                <li>You’re in the career you once dreamed of, but you feel exhausted, disconnected, and unsure if it’s for you.</li>
+                <li>You swing between knowing and doubt: clear one day, questioning everything the next.</li>
+                <li>You long for clarity, but fear, obligation, grief, intuition, and desire all seem tangled together.</li>
+              </ul>
+            </div>
           </div>
-
-          <h3 class="heading-card">This is for you if…</h3>
-          <ul class="dot-list community-fit">
-            <li>You’re in a long-term relationship, and something feels off, but you can’t tell whether it’s the relationship, you, or something else.</li>
-            <li>You’re in the career you once dreamed of, but you feel exhausted, disconnected, and unsure if it’s for you.</li>
-            <li>You swing between knowing and doubt: clear one day, questioning everything the next.</li>
-            <li>You long for clarity, but fear, obligation, grief, intuition, and desire all seem tangled together.</li>
-          </ul>
 
           <div class="community-cta text-center">
             <a class="cta-button" href={wakeUpCallWaitlistUrl} target="_blank" rel="noopener noreferrer">
@@ -127,62 +119,63 @@ const advancedFeatures = [
         </div>
       </section>
 
-      <section id="re-membership" class="section surface-base prose-lg community-anchor" aria-labelledby="re-membership-title">
+      <!-- Breathing moment -->
+      <section class="surface-base community-pause" aria-label="You already know">
+        <p class="community-pause__text">You already know.</p>
+      </section>
+
+      <!-- Re-Membership -->
+      <section id="re-membership" class="section surface-dark community-anchor community-rm" aria-labelledby="re-membership-title">
         <div class="section-inner">
-          <p class="text-eyebrow text-center">Coming Soon</p>
-          <h2 id="re-membership-title" class="heading-section text-center">Re-Membership</h2>
-          <p class="community-tagline text-center">Two ways to join</p>
-          <div class="community-lines text-center community-lines--narrow">
-            <p>
+          <div class="text-center">
+            <p class="community-label community-label--light">Coming Soon</p>
+            <h2 id="re-membership-title" class="heading-section">Re-Membership</h2>
+            <p class="community-rm__intro">
               Each month we’ll explore a theme that is dear to my heart, that I am moving through,
               or that is relevant to the current energetics of the collective.
             </p>
           </div>
 
           <div class="community-tiers">
-            <article class="card community-tier">
-              <h3 class="heading-card">Basic Re-Membership</h3>
-              <p class="community-tier__price"><span>$15</span> / month</p>
-              <ul class="community-features">
-                {basicFeatures.map((feature) => (
-                  <li>
-                    <strong>{feature.title}</strong>
-                    <span>{feature.text}</span>
-                    {feature.subItems && (
-                      <ul>
-                        {feature.subItems.map((item) => <li>{item}</li>)}
-                      </ul>
-                    )}
-                  </li>
-                ))}
-              </ul>
-            </article>
-
-            <article class="card community-tier community-tier--featured">
-              <h3 class="heading-card">Advanced Re-Membership</h3>
-              <p class="community-tier__price"><span>$44</span> / month</p>
-              <p class="community-tier__includes">Everything in the Basic Re-Membership, plus:</p>
-              <ul class="community-features">
-                {advancedFeatures.map((feature) => (
-                  <li>
-                    <strong>{feature.title}</strong>
-                    <span>{feature.text}</span>
-                  </li>
-                ))}
-              </ul>
-            </article>
+            {tiers.map((tier) => (
+              <article class={`community-tier${tier.label ? ' community-tier--featured' : ''}`}>
+                {tier.label && <p class="community-tier__badge">{tier.label}</p>}
+                <h3 class="heading-card">{tier.name} Re-Membership</h3>
+                <p class="community-tier__price"><span>{tier.price}</span> / month</p>
+                {tier.includes && <p class="community-tier__includes">{tier.includes}</p>}
+                <ul class="community-checks">
+                  {tier.features.map((feature) => <li>{feature.title}</li>)}
+                </ul>
+                <details class="community-details">
+                  <summary>See details</summary>
+                  <dl>
+                    {tier.features.map((feature) => (
+                      <>
+                        <dt>{feature.title}</dt>
+                        <dd>{feature.text}</dd>
+                      </>
+                    ))}
+                  </dl>
+                </details>
+              </article>
+            ))}
           </div>
+        </div>
+      </section>
 
-          <div id="re-membership-waitlist" class="card community-waitlist">
-            <form class="site-form waitlist-form" action="https://api.web3forms.com/submit" method="POST">
-              <h3 class="heading-card text-center">Join the Re-Membership Waitlist</h3>
-              <p class="community-waitlist__intro text-center">
-                Re-Memberships are opening soon. Add your name and email, and I’ll let you know as soon as they go live.
-              </p>
-              <input type="hidden" name="access_key" value={web3FormsAccessKey} />
-              <input type="hidden" name="subject" value="New Re-Membership waitlist signup" />
-              <input type="hidden" name="from_name" value="Reveal & Remember Website" />
-              <input type="checkbox" name="botcheck" class="sr-only" tabindex="-1" autocomplete="off" />
+      <!-- Re-Membership waitlist -->
+      <section id="re-membership-waitlist" class="section surface-base community-anchor" aria-labelledby="waitlist-title">
+        <div class="section-inner community-waitlist">
+          <form class="site-form waitlist-form" action="https://api.web3forms.com/submit" method="POST">
+            <h2 id="waitlist-title" class="heading-section text-center">Be the First to Know</h2>
+            <p class="community-waitlist__intro text-center">
+              Re-Memberships are opening soon. Add your name and email, and I’ll let you know as soon as they go live.
+            </p>
+            <input type="hidden" name="access_key" value={web3FormsAccessKey} />
+            <input type="hidden" name="subject" value="New Re-Membership waitlist signup" />
+            <input type="hidden" name="from_name" value="Reveal & Remember Website" />
+            <input type="checkbox" name="botcheck" class="sr-only" tabindex="-1" autocomplete="off" />
+            <div class="community-waitlist__row">
               <div class="form-group">
                 <label for="waitlist-name">Your name</label>
                 <input id="waitlist-name" name="name" type="text" placeholder="First name" autocomplete="name" required />
@@ -191,33 +184,33 @@ const advancedFeatures = [
                 <label for="waitlist-email">Email address</label>
                 <input id="waitlist-email" name="email" type="email" placeholder="you@example.com" autocomplete="email" required />
               </div>
-              <fieldset class="form-group">
-                <legend>I’m interested in</legend>
-                <label class="form-choice">
-                  <input type="radio" name="interest" value="Basic Re-Membership ($15/month)" required />
-                  <span>The Basic Re-Membership ($15/month)</span>
-                </label>
-                <label class="form-choice">
-                  <input type="radio" name="interest" value="Advanced Re-Membership ($44/month)" />
-                  <span>The Advanced Re-Membership ($44/month, Basic plus live calls &amp; workshops)</span>
-                </label>
-                <label class="form-choice">
-                  <input type="radio" name="interest" value="Not sure yet / interested in both" />
-                  <span>I’m not sure yet, or I’m interested in both</span>
-                </label>
-              </fieldset>
-              <div class="text-center">
-                <button class="cta-button" type="submit" disabled={!web3FormsAccessKey}>Join the Waitlist</button>
-              </div>
-              <p class="form-status text-center" role="status" aria-live="polite"></p>
-            </form>
-            <div class="form-success" hidden>
-              <span class="form-success__icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24"><path d="m5 12 4 4L19 6" /></svg>
-              </span>
-              <h3 class="form-success__title" tabindex="-1">You’re on the List</h3>
-              <p>Thank you. I’ll email you as soon as Re-Memberships go live.</p>
             </div>
+            <fieldset class="form-group">
+              <legend>I’m interested in</legend>
+              <label class="form-choice">
+                <input type="radio" name="interest" value="Basic Re-Membership ($15/month)" required />
+                <span>The Basic Re-Membership ($15/month)</span>
+              </label>
+              <label class="form-choice">
+                <input type="radio" name="interest" value="Advanced Re-Membership ($44/month)" />
+                <span>The Advanced Re-Membership ($44/month, Basic plus live calls &amp; workshops)</span>
+              </label>
+              <label class="form-choice">
+                <input type="radio" name="interest" value="Not sure yet / interested in both" />
+                <span>I’m not sure yet, or I’m interested in both</span>
+              </label>
+            </fieldset>
+            <div class="text-center">
+              <button class="cta-button" type="submit" disabled={!web3FormsAccessKey}>Join the Waitlist</button>
+            </div>
+            <p class="form-status text-center" role="status" aria-live="polite"></p>
+          </form>
+          <div class="form-success" hidden>
+            <span class="form-success__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="m5 12 4 4L19 6" /></svg>
+            </span>
+            <h3 class="form-success__title" tabindex="-1">You’re on the List</h3>
+            <p>Thank you. I’ll email you as soon as Re-Memberships go live.</p>
           </div>
         </div>
       </section>
