@@ -106,6 +106,7 @@
 
 .community-way .community-way__facts {
   margin-top: auto;
+  margin-bottom: 0.5rem;
   padding-top: 1rem;
   border-top: var(--divider);
   color: var(--moss);
@@ -113,12 +114,48 @@
   letter-spacing: var(--tracking-wide);
 }
 
-.community-way__status {
+.community-way .community-way__status {
+  margin: 0;
   color: var(--burnt-orange);
   font-size: var(--text-xs);
   font-weight: 500;
   letter-spacing: var(--tracking-wider);
   text-transform: uppercase;
+}
+
+/* "Learn more" + "Join the waitlist" row at the bottom of each card. */
+.community-way__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: 1.25rem;
+}
+
+.community-way__join.cta-button {
+  padding: calc(0.75rem - 1.5px) calc(1.5rem - 1.5px);
+  font-size: var(--text-xs);
+}
+
+.community-more {
+  padding: 0 0 0.15rem;
+  border: 0;
+  border-bottom: 1px solid rgba(168, 70, 50, 0.35);
+  background: transparent;
+  color: var(--deep-terracotta);
+  font: 500 var(--text-sm) var(--font-sans);
+  letter-spacing: var(--tracking-wide);
+  cursor: pointer;
+}
+
+.community-more:hover {
+  border-color: var(--deep-terracotta);
+}
+
+.community-more:focus-visible {
+  outline: var(--focus-ring);
+  outline-offset: 4px;
 }
 
 /* ---- Wake Up Call (warm linen), laid out like the Re-Membership section ---- */
@@ -218,6 +255,7 @@
 /* ---- Breathing moment ---- */
 
 .community-pause {
+  border-top: var(--divider);
   padding: clamp(4rem, 9vw, 6.5rem) 1.5rem;
   text-align: center;
 }
