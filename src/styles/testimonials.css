@@ -4,7 +4,12 @@
  * accent borders, pull quotes (.text-quote) and body text come from the global classes.
  */
 
-/* ---- Short quote cards ---- */
+/* ---- Intro and short quote cards ---- */
+
+.testimonials-intro {
+  max-width: var(--content-width);
+  margin: 0 auto 2.5rem;
+}
 
 .testimonials-grid {
   display: grid;
@@ -74,6 +79,11 @@
   text-align: left;
 }
 
+.heart-copy + .heart-copy {
+  margin-top: -1rem;
+  margin-bottom: 1.5rem;
+}
+
 .feeling-list {
   max-width: var(--content-width);
   margin: 0 auto 4rem;
@@ -87,7 +97,15 @@
 }
 
 .feeling-list li {
-  padding: 0.5rem 0;
+  padding: 0.5rem 0 0.5rem 1.5rem;
+  position: relative;
+}
+
+.feeling-list li::before {
+  content: '—';
+  position: absolute;
+  left: 0;
+  color: var(--sage);
 }
 
 .client-quote {
@@ -96,15 +114,7 @@
 }
 
 .client-quote blockquote {
-  margin: 0 0 1rem;
-}
-
-.client-quote p {
-  color: var(--burnt-orange);
-  letter-spacing: var(--tracking-wide);
-  text-transform: uppercase;
-  font-size: 1rem;
-  font-weight: 500;
+  margin: 0;
 }
 
 /* ---- Call to action strip ---- */
@@ -120,6 +130,12 @@
   margin: 0 0 1.3rem;
   font-size: clamp(1.8rem, 4vw, 2.3rem);
   color: var(--deep-terracotta);
+}
+
+.cta-strip p.cta-strip__note {
+  margin-top: -0.5rem;
+  font-size: var(--text-body-lg);
+  color: var(--charcoal);
 }
 
 @media (max-width: 900px) {
