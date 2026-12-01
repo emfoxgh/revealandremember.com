@@ -77,6 +77,7 @@ A typical section:
 | `<PageHeader title subtitle>` (`src/components/PageHeader.astro`) | Title band at the top of inner pages. Use it on any new page. |
 | `<QuoteBanner quote author tone>` (`src/components/QuoteBanner.astro`) | Full-width quote above the footer; `tone="sand"` (default) or `"sage"`. |
 | `.cta-button` | The primary button (consult, send, join). Works on `<a>` and `<button>`. |
+| `.cta-button--outline` | Outlined button for softer, secondary actions (waitlists). Keeps the solid button for booking. |
 | `.dot-list` | Bulleted list with small burnt-orange dots (Home "This May Be for You If", Community). |
 | `.site-form` | Form fields: `.form-group`, labels, inputs, `.form-choice` radios, `.form-note`, `.form-status`, plus the `.form-success` thank-you panel (Contact, Community). |
 | `.card` | White card with a subtle border, burnt-orange left stripe and soft shadow. |

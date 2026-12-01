@@ -65,7 +65,7 @@ const tiers = [
 >
   <div class="community-page">
     <main id="main-content">
-      <PageHeader title="Community" subtitle="A place to reveal your true essence and remember who you truly are." />
+      <PageHeader title="Community" subtitle="A place to gather" />
 
       <!-- Intro: a short personal note -->
       <section class="section surface-base" aria-labelledby="community-intro-title">
@@ -77,40 +77,43 @@ const tiers = [
             With this in mind, I wanted to create spaces you can plug into. Spaces where you feel held,
             welcomed, received and guided.
           </p>
+          <p>If you feel called to do this work in community, please join me.</p>
           <p class="community-note__signature">With love, Emily</p>
           <div class="section-rule community-note__rule" aria-hidden="true"></div>
         </div>
       </section>
 
       <!-- Wake Up Call -->
-      <section id="wake-up-call" class="section surface-sand community-anchor community-wuc" aria-labelledby="wake-up-call-title">
+      <section id="wake-up-call" class="section surface-alt community-anchor community-wuc" aria-labelledby="wake-up-call-title">
         <div class="section-inner">
-          <div class="community-wuc__grid">
-            <div class="community-wuc__story">
-              <p class="community-label">An 8-Week Recurring Group</p>
-              <h2 id="wake-up-call-title" class="heading-section">Wake Up Call</h2>
-              <p class="community-wuc__tagline">For the woman whose life looks right but feels wrong</p>
-              <div class="community-poem">
-                <p>You have built a beautiful life.<br />And yet something feels… off.</p>
-                <p>This is your invitation to wake up to the truth that’s already inside of you.</p>
-                <p>Let’s clear the noise and tune your ear so you can hear yourself again.</p>
-              </div>
-            </div>
-
-            <div class="community-wuc__fit">
-              <h3 class="heading-card">This is for you if…</h3>
-              <ul class="dot-list">
-                <li>You’re in a long-term relationship, and something feels off, but you can’t tell whether it’s the relationship, you, or something else.</li>
-                <li>You’re in the career you once dreamed of, but you feel exhausted, disconnected, and unsure if it’s for you.</li>
-                <li>You swing between knowing and doubt: clear one day, questioning everything the next.</li>
-                <li>You long for clarity, but fear, obligation, grief, intuition, and desire all seem tangled together.</li>
-              </ul>
+          <div class="text-center">
+            <p class="community-label">An 8-Week Recurring Group</p>
+            <h2 id="wake-up-call-title" class="heading-section">Wake Up Call</h2>
+            <p class="community-wuc__tagline">For the woman whose life looks right but feels wrong</p>
+            <div class="community-poem">
+              <p>You have built a beautiful life.<br />And yet something feels… off.</p>
+              <p>This is your invitation to wake up to the truth that’s already inside of you.</p>
+              <p>You already know.<br />Let’s clear the noise and tune your ear so you can hear yourself again.</p>
             </div>
           </div>
 
+          <div class="community-wuc__card">
+            <h3 class="heading-card">This is for you if…</h3>
+            <ul class="dot-list">
+              <li>You’re in a long-term relationship, and something feels off, but you can’t tell whether it’s the relationship, you, or something else.</li>
+              <li>You’re in the career you once dreamed of, but you feel exhausted, disconnected, and unsure if it’s for you.</li>
+              <li>You swing between knowing and doubt: clear one day, questioning everything the next.</li>
+              <li>You long for clarity, but fear, obligation, grief, intuition, and desire all seem tangled together.</li>
+            </ul>
+          </div>
+
           <div class="community-cta text-center">
-            <a class="cta-button" href={wakeUpCallWaitlistUrl} target="_blank" rel="noopener noreferrer">
+            <a class="cta-button cta-button--outline" href={wakeUpCallWaitlistUrl} target="_blank" rel="noopener noreferrer">
               Join the Wake Up Call Waitlist
+            </a>
+            <a class="community-download" href="/files/wake-up-call-flyer.pdf" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0-4.5-4.5M12 15l4.5-4.5M4 17v3h16v-3" /></svg>
+              Download the Wake Up Call flyer (PDF)
             </a>
             <p class="community-cta__note">
               You’ll get an email when the next group is forming, so you can help choose the dates and times.
@@ -120,8 +123,8 @@ const tiers = [
       </section>
 
       <!-- Breathing moment -->
-      <section class="surface-base community-pause" aria-label="You already know">
-        <p class="community-pause__text">You already know.</p>
+      <section class="surface-base community-pause" aria-label="The journey inward">
+        <p class="community-pause__text">The journey inward was never meant to be a journey alone.</p>
       </section>
 
       <!-- Re-Membership -->
@@ -201,7 +204,7 @@ const tiers = [
               </label>
             </fieldset>
             <div class="text-center">
-              <button class="cta-button" type="submit" disabled={!web3FormsAccessKey}>Join the Waitlist</button>
+              <button class="cta-button cta-button--outline" type="submit" disabled={!web3FormsAccessKey}>Join the Waitlist</button>
             </div>
             <p class="form-status text-center" role="status" aria-live="polite"></p>
           </form>
@@ -217,7 +220,7 @@ const tiers = [
     </main>
   </div>
 
-  <QuoteBanner quote={`"We're all just walking each other home."`} author="— Ram Dass" tone="sage" />
+  <QuoteBanner quote={`"We're all just walking each other home."`} author="— Ram Dass" />
 </BaseLayout>
 
 <script>

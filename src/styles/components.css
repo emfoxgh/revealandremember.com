@@ -290,6 +290,20 @@
     transform: translateY(-1px);
   }
 
+  /* Softer outlined version for secondary actions like waitlists,
+     so the solid button stays reserved for "Schedule a Consult". */
+  .cta-button--outline {
+    padding: calc(1rem - 1.5px) calc(2.5rem - 1.5px);
+    border: 1.5px solid var(--burnt-orange);
+    background: transparent;
+    color: var(--deep-terracotta);
+  }
+
+  .cta-button--outline:hover {
+    background: var(--burnt-orange);
+    color: var(--cream);
+  }
+
   .cta-button:disabled {
     cursor: not-allowed;
     opacity: 0.55;
