@@ -186,6 +186,11 @@
 
 /* ---- "A Meditation Made for You" closing invitation ---- */
 
+.coming-soon--after-invite {
+  margin-top: 4rem;
+}
+
+
 .meditation-invite {
   display: flex;
   flex-direction: column;
@@ -215,12 +220,7 @@
 }
 
 .meditation-invite .cta-button {
-  margin: 1.75rem 0 1.25rem;
-}
-
-.meditation-invite p.meditation-note {
-  font-size: var(--text-xs);
-  font-style: italic;
+  margin-top: 1.75rem;
 }
 
 @media (max-width: 900px) {
