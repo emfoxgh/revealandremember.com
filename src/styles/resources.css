@@ -161,30 +161,50 @@
   padding-top: 0.75rem;
 }
 
-/* ---- "More Resources Coming Soon" dark panel ---- */
+/* ---- "A Meditation Made for You" offer ---- */
 
-.coming-soon {
-  margin-top: 2rem;
-  padding: 2rem 1.5rem;
-  text-align: center;
-  background: linear-gradient(140deg, #3f3534, #2d2524);
-  color: var(--cream);
+.meditation-offer {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  gap: 3rem;
+  align-items: center;
 }
 
-.coming-soon h3 {
-  margin: 0 0 0.7rem;
-  font-family: var(--font-serif);
-  font-size: 2.2rem;
-  color: var(--desert-sand);
+.meditation-emblem {
+  width: 100%;
+  max-width: 420px;
+  justify-self: center;
+  border-radius: 8px;
+  box-shadow: var(--shadow-soft);
 }
 
-.coming-soon p {
-  font-size: var(--text-body-lg);
-  line-height: 1.7;
-  color: var(--cream);
+.meditation-offer .heading-section {
+  margin-top: 0;
+}
+
+.meditation-offer .dot-list {
+  margin-bottom: 1.5rem;
+}
+
+.meditation-offer .cta-button {
+  margin: 0.5rem 0 1.25rem;
+}
+
+.meditation-offer p.meditation-note {
+  font-size: var(--text-sm);
+  font-style: italic;
 }
 
 @media (max-width: 900px) {
+  .meditation-offer {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+
+  .meditation-emblem {
+    max-width: 320px;
+  }
+
   .podcasts-grid {
     width: min(calc(100% - 2rem), 800px);
     grid-template-columns: 1fr;
