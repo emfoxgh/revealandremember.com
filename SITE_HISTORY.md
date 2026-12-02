@@ -12,6 +12,13 @@ You can also roll back yourself in the Vercel dashboard: **Deployments**, pick t
 
 ---
 
+## December 1, 2026 (evening): Menu order
+
+- **Bookmark:** `live-2026-12-01-2`
+- **See it:** https://revealandremember-gl7luwi4l-emfoxghs-projects.vercel.app (may ask you to sign in to Vercel)
+- **What changed:**
+  - Menu now reads Home, About Me, Resources, Community, Testimonials, Contact (Community moved before Testimonials)
+
 ## December 1, 2026: New Community page
 
 - **Bookmark:** `live-2026-12-01`

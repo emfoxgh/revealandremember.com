@@ -23,8 +23,8 @@ export const site = {
     { href: '/', label: 'Home' },
     { href: '/about-me', label: 'About Me' },
     { href: '/resources', label: 'Resources' },
-    { href: '/testimonials', label: 'Testimonials' },
     { href: '/community', label: 'Community' },
+    { href: '/testimonials', label: 'Testimonials' },
     { href: '/contact', label: 'Contact' }
   ]
 };
