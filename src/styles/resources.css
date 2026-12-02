@@ -196,6 +196,10 @@
 
 /* ---- "A Meditation Made for You" closing invitation ---- */
 
+.coming-soon--after-invite {
+  margin-top: 3.5rem;
+}
+
 
 .meditation-invite {
   display: flex;
@@ -209,6 +213,7 @@
   width: 100%;
   max-width: 190px;
   margin-bottom: 1.25rem;
+  border: var(--border-subtle);
   border-radius: 6px;
 }
 
@@ -222,20 +227,11 @@
   font-family: var(--font-serif);
   font-size: var(--text-lead);
   font-style: italic;
-  color: var(--charcoal);
+  color: var(--deep-terracotta);
 }
 
 .meditation-invite .cta-button {
   margin-top: 1.25rem;
-}
-
-/* On the sand background, fill the outlined button with cream so it stays readable */
-.meditation-invite .cta-button--outline {
-  background: var(--cream);
-}
-
-.meditation-invite .cta-button--outline:hover {
-  background: var(--burnt-orange);
 }
 
 @media (max-width: 900px) {
