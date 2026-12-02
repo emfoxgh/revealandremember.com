@@ -321,9 +321,11 @@ const faqSchema = {
     });
   });
 
-  // Links shared to /community#wake-up-call (etc.) open that section.
-  const hash = window.location.hash.slice(1);
-  if (hash) {
+  // Links shared to /community#wake-up-call (etc.) open that section,
+  // both when the page loads and when the link is followed on this page.
+  function openFromHash() {
+    const hash = window.location.hash.slice(1);
+    if (!hash) return;
     const target = document.getElementById(hash);
     const panel = target?.closest<HTMLElement>('.community-panel');
     if (target && panel) {
@@ -331,4 +333,7 @@ const faqSchema = {
       requestAnimationFrame(() => scrollToPanel(target));
     }
   }
+
+  openFromHash();
+  window.addEventListener('hashchange', openFromHash);
 </script>

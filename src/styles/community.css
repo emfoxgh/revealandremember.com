@@ -184,6 +184,7 @@
 
 .community-poem p {
   margin: 0 0 1rem;
+  text-wrap: balance; /* even line lengths, no single word left on its own line */
   color: var(--deep-terracotta);
   font-family: var(--font-serif);
   font-size: clamp(1.3rem, 2vw, 1.5rem);
