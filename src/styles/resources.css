@@ -197,7 +197,7 @@
 /* ---- "A Meditation Made for You" closing invitation ---- */
 
 .coming-soon--after-invite {
-  margin-top: 4rem;
+  margin-top: 3.5rem;
 }
 
 
@@ -205,24 +205,25 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  max-width: 640px;
+  max-width: 560px;
   text-align: center;
 }
 
 .meditation-emblem {
   width: 100%;
-  max-width: 300px;
-  margin-bottom: 1.75rem;
-  border-radius: 8px;
-  box-shadow: var(--shadow-soft);
+  max-width: 190px;
+  margin-bottom: 1.25rem;
+  border: var(--border-subtle);
+  border-radius: 6px;
 }
 
 .meditation-invite p {
   margin: 0;
+  font-size: var(--text-body);
 }
 
 .meditation-invite p.meditation-details {
-  margin-top: 1rem;
+  margin-top: 0.75rem;
   font-family: var(--font-serif);
   font-size: var(--text-lead);
   font-style: italic;
@@ -230,12 +231,12 @@
 }
 
 .meditation-invite .cta-button {
-  margin-top: 1.75rem;
+  margin-top: 1.25rem;
 }
 
 @media (max-width: 900px) {
   .meditation-emblem {
-    max-width: 240px;
+    max-width: 170px;
   }
 
   .podcasts-grid {
