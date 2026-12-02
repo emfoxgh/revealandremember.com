@@ -12,6 +12,14 @@ You can also roll back yourself in the Vercel dashboard: **Deployments**, pick t
 
 ---
 
+## December 1, 2026 (night): The Cathy Heller Podcast
+
+- **Bookmark:** `live-2026-12-01-3`
+- **See it:** https://revealandremember-pu8pyl2vj-emfoxghs-projects.vercel.app/resources (may ask you to sign in to Vercel)
+- **What changed:**
+  - On the Resources page, "Everything is Energy with Cathy Heller" is now The Cathy Heller Podcast, matching its current name on Apple Podcasts
+  - It shows the show's current cover art and links to its current Apple Podcasts page
+
 ## December 1, 2026 (evening): Menu order
 
 - **Bookmark:** `live-2026-12-01-2`
