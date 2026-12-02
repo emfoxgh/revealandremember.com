@@ -88,7 +88,17 @@
 }
 
 .resource-section-block .resource-list {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 1.6rem;
+}
+
+/* Two-per-row bookshelf: let each card fill its grid cell so rows line up */
+.resource-section-block .card-link {
+  display: block;
+}
+
+.resource-section-block .resource-card {
+  height: 100%;
 }
 
 .resource-card {
@@ -184,7 +194,60 @@
   color: var(--cream);
 }
 
+.coming-soon a {
+  color: var(--desert-sand);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.coming-soon a:hover {
+  color: var(--cream);
+}
+
+/* ---- "A Meditation Made for You" closing invitation ---- */
+
+.coming-soon--after-invite {
+  margin-top: 4rem;
+}
+
+
+.meditation-invite {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  max-width: 640px;
+  text-align: center;
+}
+
+.meditation-emblem {
+  width: 100%;
+  max-width: 300px;
+  margin-bottom: 1.75rem;
+  border-radius: 8px;
+  box-shadow: var(--shadow-soft);
+}
+
+.meditation-invite p {
+  margin: 0;
+}
+
+.meditation-invite p.meditation-details {
+  margin-top: 1rem;
+  font-family: var(--font-serif);
+  font-size: var(--text-lead);
+  font-style: italic;
+  color: var(--deep-terracotta);
+}
+
+.meditation-invite .cta-button {
+  margin-top: 1.75rem;
+}
+
 @media (max-width: 900px) {
+  .meditation-emblem {
+    max-width: 240px;
+  }
+
   .podcasts-grid {
     width: min(calc(100% - 2rem), 800px);
     grid-template-columns: 1fr;
@@ -200,5 +263,13 @@
     min-width: 0;
     max-width: 240px;
     height: auto;
+  }
+
+  .resource-section-block .resource-list {
+    grid-template-columns: 1fr;
+  }
+
+  .resource-section-block .resource-thumb {
+    max-width: 160px;
   }
 }

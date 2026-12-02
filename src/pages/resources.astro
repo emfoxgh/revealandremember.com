@@ -2,7 +2,10 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PageHeader from '../components/PageHeader.astro';
 import QuoteBanner from '../components/QuoteBanner.astro';
+import { site } from '../data/site';
 import '../styles/resources.css';
+
+const { mailingListUrl } = site.contact;
 
 const podcasts = [
   {
@@ -73,6 +76,13 @@ const bookshelfPodcasts = [
     description: 'Deep dives into self-discovery and personal transformation — for those ready to look inward.',
     href: 'https://podcasts.apple.com/us/podcast/know-thyself/id1633725927',
     image: '/images/know-thyself-podcast.webp'
+  },
+  {
+    title: 'Sovereign Souls',
+    author: 'with Sarah Zula',
+    description: "Soulful lessons on purpose and evolution — Sarah reframes the hard moments as steps along your soul's path.",
+    href: 'https://podcasts.apple.com/us/podcast/sovereign-souls-with-sarah-zula/id1754807160',
+    image: '/images/sovereign-souls-podcast-cover.jpg'
   }
 ];
 
@@ -82,7 +92,7 @@ const tools = [
     author: 'Stevie Wright',
     description: 'An expansive library of breathwork videos for every occasion, great for those new to breathwork or hoping to incorporate it into daily lives.',
     href: 'https://www.stevie-wright.com/the-breath-channel',
-    image: '/images/the-breath-channel-cropped.webp'
+    image: '/images/the-breath-channel-stevie-wright.jpg'
   }
 ];
 ---
@@ -91,7 +101,7 @@ const tools = [
     <main id="main-content">
       <PageHeader
         title="Resources"
-        subtitle="Tools for your journey - my audio offerings and the books and podcasts that have shaped my path."
+        subtitle="Tools for your journey — my audio offerings and the books and podcasts that have shaped my path."
       />
 
       <section class="section surface-base">
@@ -187,10 +197,24 @@ const tools = [
             </a>
           ))}
         </div>
+      </section>
 
-        <div class="section-inner coming-soon">
+      <section class="section surface-alt">
+        <div class="section-inner meditation-invite prose-lg">
+          <h2 class="sr-only">A Meditation Made for You</h2>
+          <img
+            src="/images/a-meditation-for-you.webp"
+            alt="A Meditation for You: a woman meditating with a heart at her chest, held between two open hands"
+            class="meditation-emblem"
+          />
+          <p>Share with me what you're moving through and what you're ready to step into, and I'll create a personalized meditation just for you.</p>
+          <p class="meditation-details">2–7 minutes &middot; recorded in my voice &middot; $22+</p>
+          <a href="https://payhip.com/b/rnsgo" target="_blank" rel="noreferrer" class="cta-button cta-button--outline">Request Your Meditation</a>
+        </div>
+
+        <div class="section-inner coming-soon coming-soon--after-invite">
           <h3>More Resources Coming Soon</h3>
-          <p>Additional tools, writings, and offerings are in development. Subscribe to stay connected.</p>
+          <p>Additional tools, writings, and offerings are in development. <a href={mailingListUrl} target="_blank" rel="noopener noreferrer">Subscribe to stay connected.</a></p>
         </div>
       </section>
     </main>

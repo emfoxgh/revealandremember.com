@@ -12,6 +12,16 @@ You can also roll back yourself in the Vercel dashboard: **Deployments**, pick t
 
 ---
 
+## December 2, 2026: Resources page refresh and custom meditations
+
+- **Bookmark:** `live-2026-12-02`
+- **See it:** https://revealandremember-c4rk36o4l-emfoxghs-projects.vercel.app/resources (may ask you to sign in to Vercel)
+- **What changed:**
+  - New "A Meditation Made for You" invitation near the end of the Resources page, with the emblem, a short description, "2–7 minutes · recorded in my voice · $22+", and a Request Your Meditation button that opens the Payhip order page
+  - "More Resources Coming Soon" moved to the very bottom, and "Subscribe to stay connected" now opens the R&R Mailing List form
+  - Emily's Bookshelf shows books and podcasts two per row on computers (smaller covers on phones), with Sovereign Souls with Sarah Zula added as a fourth podcast
+  - The Breath Channel has a new photo of Stevie Wright, and the page subtitle uses a proper dash
+
 ## December 1, 2026 (night): The Cathy Heller Podcast
 
 - **Bookmark:** `live-2026-12-01-3`
