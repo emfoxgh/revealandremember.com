@@ -1,0 +1,339 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHeader from '../components/PageHeader.astro';
+import QuoteBanner from '../components/QuoteBanner.astro';
+import { site } from '../data/site';
+import '../styles/community.css';
+
+const { wakeUpCallWaitlistUrl, reMembershipWaitlistUrl } = site.community;
+
+const tiers = [
+  {
+    name: 'Basic',
+    price: '$15',
+    includes: undefined,
+    features: [
+      {
+        title: 'A Monthly Contemplation',
+        text: 'A short audio exploring the month’s theme and how to open it up more in your life.'
+      },
+      {
+        title: 'A Monthly Meditation',
+        text: 'A short audio practice you can return to daily, to embody this opening and integrate it into your being.'
+      },
+      {
+        title: 'A Monthly Astrology Update',
+        text: 'A detailed video “weather forecast” on what’s happening in the sky and how it may be affecting you, with Delilah Abaya, master astrologer.'
+      },
+      {
+        title: 'New Moon & Full Moon Energy Updates',
+        text: 'Two brief videos each month on the energetics of the New Moon and Full Moon, and how to work with them, with Delilah Abaya.'
+      },
+      {
+        title: 'The R&R Telegram Community',
+        text: 'Perhaps the most special part of this offering: a channel with my ongoing teachings, transmissions, guidance and updates; a channel to connect with like-minded women navigating similar transitions; and a Q&A channel to ask questions and receive guidance from me and the community.'
+      }
+    ]
+  },
+  {
+    name: 'Advanced',
+    price: '$44',
+    label: 'Most Connected',
+    includes: 'Everything in Basic, plus:',
+    features: [
+      {
+        title: 'Live Weekly Calls',
+        text: 'Gatherings dedicated to connection, presence, meditation and embodiment. They may include Q&A, spot coaching, guided practices, open sharing and more, shaped each week by what the group is needing and desiring.'
+      },
+      {
+        title: 'Weekly Call Recordings',
+        text: 'For the weeks you can’t make it live.'
+      },
+      {
+        title: 'Quarterly Astrology Live Workshop',
+        text: '“What will this season bring?”'
+      }
+    ]
+  }
+];
+
+const faqs = [
+  {
+    q: 'Is this online?',
+    a: 'Yes. Live sessions and community calls happen on Zoom, and the Re-Membership also gathers on Telegram and by email. Women anywhere can join.'
+  },
+  {
+    q: 'When does each offering start?',
+    a: 'Each space will open once there’s a meaningful group to support it. Joining the waitlist is the best way to help that happen, and you’ll be the first to hear.'
+  },
+  {
+    q: 'Does joining the waitlist commit me to anything?',
+    a: 'No. It simply lets me know you’re interested.'
+  },
+  {
+    q: 'Is this therapy?',
+    a: 'No. These are spaces for personal growth and community connection. They are not a substitute for mental health care or other medical treatment.'
+  }
+];
+
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faqs.map((item) => ({
+    '@type': 'Question',
+    name: item.q,
+    acceptedAnswer: {
+      '@type': 'Answer',
+      text: [...(item.parts ?? []).map((part) => `${part.label} ${part.text}`), item.a].join(' ')
+    }
+  }))
+};
+---
+
+<BaseLayout
+  title="Community"
+  description="Join a Reveal & Remember community: Wake Up Call, an 8-week group for women whose life looks right but feels wrong, and the Re-Membership, monthly practices and community with Emily Fox, PsyD."
+>
+  <div class="community-page">
+    <main id="main-content">
+      <PageHeader title="Community" subtitle="Places and spaces to gather" />
+
+      <!-- Intro: a short personal note -->
+      <section class="section surface-base" aria-labelledby="community-intro-title">
+        <div class="section-inner community-note">
+          <h2 id="community-intro-title" class="sr-only">Why I created these spaces</h2>
+          <p>Early in my awakening journey, all I wanted, all I needed, was a space with people who felt like home.</p>
+          <p>Throughout my journey, aligned group spaces have been perhaps the biggest asset to my personal growth.</p>
+          <p>
+            With this in mind, I wanted to create spaces you can plug into. Spaces where you feel held,
+            welcomed, received and guided.
+          </p>
+          <p>If you feel called to do this work in community, please join me.</p>
+          <p class="community-note__signature">With love, Emily</p>
+        </div>
+      </section>
+
+      <!-- Breathing moment -->
+      <section class="surface-dark community-pause" aria-label="The journey inward">
+        <p class="community-pause__text">The journey inward was never meant to be a journey alone.</p>
+      </section>
+
+      <!-- Two Ways to Join Me -->
+      <section class="section surface-alt community-ways-section" aria-labelledby="community-ways-title">
+        <div class="section-inner community-ways">
+          <h2 id="community-ways-title" class="heading-section text-center">Two Ways to Join Me</h2>
+          <p class="community-ways__intro text-center">
+            Both offerings are fully online and open to women anywhere. Live gatherings happen on Zoom.
+          </p>
+          <div class="community-ways__grid">
+            <article class="community-way">
+              <p class="community-label">Group Sessions</p>
+              <h3 class="heading-card">Wake Up Call</h3>
+              <p class="community-way__for">For when you’re ready to go deep.</p>
+              <p>
+                A structured 8-week group. Each week we meet live for an hour, and you show up fully.
+                It can stand on its own or pair beautifully with one-on-one guided healing.
+              </p>
+              <p class="community-way__facts">8 weeks · Live on Zoom · Small group</p>
+              <p class="community-way__status">Waitlist open</p>
+              <div class="community-way__actions">
+                <button class="community-more" type="button" aria-expanded="false" aria-controls="wake-up-call" aria-label="Learn more about Wake Up Call">
+                  Learn more <span aria-hidden="true">+</span>
+                </button>
+                <a class="cta-button cta-button--outline community-way__join" href={wakeUpCallWaitlistUrl} target="_blank" rel="noopener noreferrer">
+                  Join the waitlist
+                </a>
+              </div>
+            </article>
+            <article class="community-way">
+              <p class="community-label">Community Membership</p>
+              <h3 class="heading-card">Re-Membership</h3>
+              <p class="community-way__for">For when you want to plug in and stay connected.</p>
+              <p>
+                A lighter-touch, ongoing community. Monthly practices, astrology updates, and an active Telegram
+                community to connect with me and others. Optional weekly community calls for Advanced members.
+              </p>
+              <p class="community-way__facts">Telegram community · Monthly practices by email · Optional weekly Zoom</p>
+              <p class="community-way__status">Waitlist open</p>
+              <div class="community-way__actions">
+                <button class="community-more" type="button" aria-expanded="false" aria-controls="re-membership" aria-label="Learn more about the Re-Membership">
+                  Learn more <span aria-hidden="true">+</span>
+                </button>
+                <a class="cta-button cta-button--outline community-way__join" href={reMembershipWaitlistUrl} target="_blank" rel="noopener noreferrer">
+                  Join the waitlist
+                </a>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Wake Up Call -->
+      <section id="wake-up-call" class="section surface-base community-anchor community-wuc community-panel" aria-labelledby="wake-up-call-title" hidden>
+        <div class="section-inner">
+          <div class="text-center">
+            <h2 id="wake-up-call-title" class="heading-section">Wake Up Call</h2>
+            <p class="community-wuc__tagline">For the woman whose life looks right but feels wrong</p>
+            <div class="community-poem">
+              <p>You have built a beautiful life.<br />And yet something feels… off.</p>
+              <p>This is your invitation to wake up to the truth that’s already inside of you.</p>
+            </div>
+          </div>
+
+          <div class="community-wuc__card">
+            <h3 class="heading-card">This may be for you if…</h3>
+            <ul class="dot-list">
+              <li>You’re in a long-term relationship, and something feels off, but you can’t tell whether it’s the relationship, you, or something else.</li>
+              <li>You’re in the career you once dreamed of, but you feel exhausted, disconnected, and unsure if it’s for you.</li>
+              <li>You swing between knowing and doubt: clear one day, questioning everything the next.</li>
+              <li>You long for clarity, but fear, obligation, and intuition are hard to distinguish.</li>
+            </ul>
+          </div>
+
+          <div class="community-cta text-center">
+            <a class="cta-button cta-button--outline" href={wakeUpCallWaitlistUrl} target="_blank" rel="noopener noreferrer">
+              Join the Wake Up Call Waitlist
+            </a>
+            <a class="community-download" href="/files/wake-up-call-flyer.pdf" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0-4.5-4.5M12 15l4.5-4.5M4 17v3h16v-3" /></svg>
+              Download the Wake Up Call flyer (PDF)
+            </a>
+            <p class="community-cta__note">
+              When the next group is forming, I’ll reach out personally to share details and find times that work.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Re-Membership (section + waitlist), opened from its card -->
+      <div id="re-membership" class="community-anchor community-panel" hidden>
+      <section class="section surface-dark community-rm" aria-labelledby="re-membership-title">
+        <div class="section-inner">
+          <div class="text-center">
+            <h2 id="re-membership-title" class="heading-section">Re-Membership</h2>
+            <p class="community-rm__intro">
+              Each month we’ll explore a theme that is dear to my heart, that I am moving through,
+              or that is relevant to the current energetics of the collective.
+            </p>
+          </div>
+
+          <div class="community-tiers">
+            {tiers.map((tier) => (
+              <article class={`community-tier${tier.label ? ' community-tier--featured' : ''}`}>
+                {tier.label && <p class="community-tier__badge">{tier.label}</p>}
+                <h3 class="heading-card">{tier.name} Re-Membership</h3>
+                <p class="community-tier__price"><span>{tier.price}</span> / month</p>
+                {tier.includes && <p class="community-tier__includes">{tier.includes}</p>}
+                <ul class="community-checks">
+                  {tier.features.map((feature) => <li>{feature.title}</li>)}
+                </ul>
+                <details class="community-details">
+                  <summary>See details</summary>
+                  <dl>
+                    {tier.features.map((feature) => (
+                      <>
+                        <dt>{feature.title}</dt>
+                        <dd>{feature.text}</dd>
+                      </>
+                    ))}
+                  </dl>
+                </details>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <!-- Re-Membership waitlist -->
+      <section id="re-membership-waitlist" class="section surface-base community-anchor" aria-labelledby="waitlist-title">
+        <div class="section-inner community-waitlist">
+          <h2 id="waitlist-title" class="heading-section text-center">Be the First to Know</h2>
+          <p class="community-waitlist__intro text-center">
+            Re-Memberships will open once there are enough of us to make it a real community. Join the waitlist, and I’ll let you know when doors are opening.
+          </p>
+          <div class="text-center">
+            <a class="cta-button cta-button--outline" href={reMembershipWaitlistUrl} target="_blank" rel="noopener noreferrer">
+              Join the Re-Membership Waitlist
+            </a>
+            <p class="community-waitlist__note">No spam, just one email when doors are opening.</p>
+          </div>
+        </div>
+      </section>
+      </div>
+
+      <!-- FAQ (always visible) -->
+      <section class="section surface-base community-faq" aria-labelledby="community-faq-title">
+        <div class="section-inner community-faq__inner">
+          <h2 id="community-faq-title" class="heading-section text-center">FAQs</h2>
+          <dl class="community-faq__list">
+            {faqs.map((item) => (
+              <div class="community-faq__item">
+                <dt class="heading-card heading-card--sm">{item.q}</dt>
+                <dd>
+                  {item.parts && (
+                    <ul class="community-faq__parts">
+                      {item.parts.map((part) => (
+                        <li><strong>{part.label}:</strong> {part.text}</li>
+                      ))}
+                    </ul>
+                  )}
+                  {item.a}
+                </dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
+
+  <QuoteBanner quote={`"We're all just walking each other home."`} author="— Ram Dass" />
+</BaseLayout>
+
+<script>
+  // "Learn more" on each card opens or closes that offering's details below the cards.
+  const moreButtons = document.querySelectorAll<HTMLButtonElement>('.community-more');
+
+  function setPanel(id: string, open: boolean) {
+    const panel = document.getElementById(id);
+    const button = document.querySelector<HTMLButtonElement>(`.community-more[aria-controls="${id}"]`);
+    if (!panel || !button) return;
+    panel.hidden = !open;
+    button.setAttribute('aria-expanded', String(open));
+    button.innerHTML = open ? 'Show less <span aria-hidden="true">–</span>' : 'Learn more <span aria-hidden="true">+</span>';
+  }
+
+  function scrollToPanel(target: HTMLElement) {
+    const top = target.getBoundingClientRect().top + window.scrollY - 90;
+    window.scrollTo({ top, behavior: 'smooth' });
+  }
+
+  moreButtons.forEach((button) => {
+    button.addEventListener('click', () => {
+      const id = button.getAttribute('aria-controls');
+      if (!id) return;
+      const open = button.getAttribute('aria-expanded') !== 'true';
+      setPanel(id, open);
+      const panel = document.getElementById(id);
+      if (open && panel) scrollToPanel(panel);
+    });
+  });
+
+  // Links shared to /community#wake-up-call (etc.) open that section,
+  // both when the page loads and when the link is followed on this page.
+  function openFromHash() {
+    const hash = window.location.hash.slice(1);
+    if (!hash) return;
+    const target = document.getElementById(hash);
+    const panel = target?.closest<HTMLElement>('.community-panel');
+    if (target && panel) {
+      setPanel(panel.id, true);
+      requestAnimationFrame(() => scrollToPanel(target));
+    }
+  }
+
+  openFromHash();
+  window.addEventListener('hashchange', openFromHash);
+</script>

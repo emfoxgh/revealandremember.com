@@ -12,6 +12,16 @@ You can also roll back yourself in the Vercel dashboard: **Deployments**, pick t
 
 ---
 
+## December 1, 2026: New Community page
+
+- **Bookmark:** `live-2026-12-01`
+- **See it:** https://revealandremember-bc6b8zu6c-emfoxghs-projects.vercel.app/community (may ask you to sign in to Vercel)
+- **What changed:**
+  - New Community page in the menu: Emily's invitation ("With love, Emily"), a "journey inward" banner, and "Two Ways to Join Me" cards for Wake Up Call and the Re-Membership
+  - "Learn more" opens each offering's details: the Wake Up Call description and flyer download, and the Basic ($15) and Advanced ($44) Re-Membership tiers
+  - Waitlist buttons for both offerings open Google Forms (signups saved to Google Sheets)
+  - FAQs: online, when each offering starts, waitlist commitment, and that this isn't therapy
+
 ## November 25, 2026 (night): Resources page refresh
 
 - **Bookmark:** `live-2026-11-25-4`
