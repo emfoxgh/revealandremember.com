@@ -28,17 +28,6 @@
   font-style: italic;
 }
 
-/* ---- Featured quotes (top of page) ---- */
-
-.featured-quotes {
-  max-width: var(--content-width);
-  margin-bottom: 3rem;
-}
-
-.featured-quotes blockquote {
-  margin: 0 0 1.75rem;
-}
-
 /* ---- What Shifts: themed groups ---- */
 
 .theme-group {
