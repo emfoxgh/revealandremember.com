@@ -507,3 +507,18 @@
   font-weight: 300;
   line-height: var(--leading-body);
 }
+
+.community-faq__parts {
+  margin: 0 0 0.6rem;
+  padding: 0;
+  list-style: none;
+}
+
+.community-faq__parts li {
+  margin-bottom: 0.35rem;
+}
+
+.community-faq__parts strong {
+  color: var(--deep-terracotta);
+  font-weight: 500;
+}

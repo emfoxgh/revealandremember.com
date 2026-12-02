@@ -64,7 +64,11 @@ const faqs = [
   },
   {
     q: 'When does it start?',
-    a: 'I’m gathering interest now. Wake Up Call begins once there’s a full circle of about eight women, and the Re-Membership opens once there are enough of us to make it a real community. Joining the waitlist is the best way to help that happen, and you’ll be the first to hear.'
+    parts: [
+      { label: 'Wake Up Call', text: 'begins once there’s a full circle of about eight women.' },
+      { label: 'Re-Membership', text: 'opens once there are enough of us to make it a real community.' }
+    ],
+    a: 'Joining the waitlist is the best way to help that happen, and you’ll be the first to hear.'
   },
   {
     q: 'Does joining the waitlist commit me to anything?',
@@ -82,7 +86,10 @@ const faqSchema = {
   mainEntity: faqs.map((item) => ({
     '@type': 'Question',
     name: item.q,
-    acceptedAnswer: { '@type': 'Answer', text: item.a }
+    acceptedAnswer: {
+      '@type': 'Answer',
+      text: [...(item.parts ?? []).map((part) => `${part.label} ${part.text}`), item.a].join(' ')
+    }
   }))
 };
 ---
@@ -266,7 +273,16 @@ const faqSchema = {
             {faqs.map((item) => (
               <div class="community-faq__item">
                 <dt class="heading-card heading-card--sm">{item.q}</dt>
-                <dd>{item.a}</dd>
+                <dd>
+                  {item.parts && (
+                    <ul class="community-faq__parts">
+                      {item.parts.map((part) => (
+                        <li><strong>{part.label}:</strong> {part.text}</li>
+                      ))}
+                    </ul>
+                  )}
+                  {item.a}
+                </dd>
               </div>
             ))}
           </dl>
