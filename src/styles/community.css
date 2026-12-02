@@ -1,7 +1,7 @@
 /*
  * Community page only (src/pages/community.astro).
  * Section backgrounds (.surface-*), headings, .dot-list, .cta-button,
- * .section-rule and the waitlist form fields (.site-form) come from the global classes.
+ * .section-rule come from the global classes. Both waitlists are Google Forms (links in src/data/site.ts).
  *
  * Color rhythm down the page: cream note -> charcoal pause -> linen 'Two Ways' cards
  * -> (opened) cream Wake Up Call -> charcoal Re-Membership -> cream waitlist.
@@ -445,12 +445,6 @@
   line-height: var(--leading-body-lg);
 }
 
-.community-waitlist__row {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 0 1.25rem;
-}
-
 @media (max-width: 900px) {
   .community-ways__grid,
   .community-tiers {
@@ -459,10 +453,6 @@
 }
 
 @media (max-width: 600px) {
-  .community-waitlist__row {
-    grid-template-columns: 1fr;
-  }
-
   .community-tier {
     padding: 2.25rem 1.35rem 1.5rem;
   }

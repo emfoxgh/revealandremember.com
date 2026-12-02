@@ -5,8 +5,7 @@ import QuoteBanner from '../components/QuoteBanner.astro';
 import { site } from '../data/site';
 import '../styles/community.css';
 
-const { web3FormsAccessKey } = site.contact;
-const { wakeUpCallWaitlistUrl } = site.community;
+const { wakeUpCallWaitlistUrl, reMembershipWaitlistUrl } = site.community;
 
 const tiers = [
   {
@@ -125,7 +124,7 @@ const tiers = [
                 <button class="community-more" type="button" aria-expanded="false" aria-controls="re-membership">
                   Learn more <span aria-hidden="true">+</span>
                 </button>
-                <a class="cta-button cta-button--outline community-way__join" href="#re-membership-waitlist" data-opens="re-membership">
+                <a class="cta-button cta-button--outline community-way__join" href={reMembershipWaitlistUrl} target="_blank" rel="noopener noreferrer">
                   Join the waitlist
                 </a>
               </div>
@@ -213,51 +212,14 @@ const tiers = [
       <!-- Re-Membership waitlist -->
       <section id="re-membership-waitlist" class="section surface-base community-anchor" aria-labelledby="waitlist-title">
         <div class="section-inner community-waitlist">
-          <form class="site-form waitlist-form" action="https://api.web3forms.com/submit" method="POST">
-            <h2 id="waitlist-title" class="heading-section text-center">Be the First to Know</h2>
-            <p class="community-waitlist__intro text-center">
-              Re-Memberships are opening soon. Add your name and email, and I’ll let you know as soon as they go live.
-            </p>
-            <input type="hidden" name="access_key" value={web3FormsAccessKey} />
-            <input type="hidden" name="subject" value="New Re-Membership waitlist signup" />
-            <input type="hidden" name="from_name" value="Reveal & Remember Website" />
-            <input type="checkbox" name="botcheck" class="sr-only" tabindex="-1" autocomplete="off" />
-            <div class="community-waitlist__row">
-              <div class="form-group">
-                <label for="waitlist-name">Your name</label>
-                <input id="waitlist-name" name="name" type="text" placeholder="First name" autocomplete="name" required />
-              </div>
-              <div class="form-group">
-                <label for="waitlist-email">Email address</label>
-                <input id="waitlist-email" name="email" type="email" placeholder="you@example.com" autocomplete="email" required />
-              </div>
-            </div>
-            <fieldset class="form-group">
-              <legend>I’m interested in</legend>
-              <label class="form-choice">
-                <input type="radio" name="interest" value="Basic Re-Membership ($15/month)" required />
-                <span>The Basic Re-Membership ($15/month)</span>
-              </label>
-              <label class="form-choice">
-                <input type="radio" name="interest" value="Advanced Re-Membership ($44/month)" />
-                <span>The Advanced Re-Membership ($44/month, Basic plus live calls &amp; workshops)</span>
-              </label>
-              <label class="form-choice">
-                <input type="radio" name="interest" value="Not sure yet / interested in both" />
-                <span>I’m not sure yet, or I’m interested in both</span>
-              </label>
-            </fieldset>
-            <div class="text-center">
-              <button class="cta-button cta-button--outline" type="submit" disabled={!web3FormsAccessKey}>Join the Waitlist</button>
-            </div>
-            <p class="form-status text-center" role="status" aria-live="polite"></p>
-          </form>
-          <div class="form-success" hidden>
-            <span class="form-success__icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24"><path d="m5 12 4 4L19 6" /></svg>
-            </span>
-            <h3 class="form-success__title" tabindex="-1">You’re on the List</h3>
-            <p>Thank you. I’ll email you as soon as Re-Memberships go live.</p>
+          <h2 id="waitlist-title" class="heading-section text-center">Be the First to Know</h2>
+          <p class="community-waitlist__intro text-center">
+            Re-Memberships are opening soon. Join the waitlist, and I’ll let you know as soon as they go live.
+          </p>
+          <div class="text-center">
+            <a class="cta-button cta-button--outline" href={reMembershipWaitlistUrl} target="_blank" rel="noopener noreferrer">
+              Join the Re-Membership Waitlist
+            </a>
           </div>
         </div>
       </section>
@@ -297,18 +259,6 @@ const tiers = [
     });
   });
 
-  // The Re-Membership "Join the waitlist" opens its details and goes to the form.
-  document.querySelectorAll<HTMLAnchorElement>('[data-opens]').forEach((link) => {
-    link.addEventListener('click', (event) => {
-      const id = link.dataset.opens;
-      const target = document.querySelector<HTMLElement>(link.getAttribute('href') || '');
-      if (!id || !target) return;
-      event.preventDefault();
-      setPanel(id, true);
-      scrollToPanel(target);
-    });
-  });
-
   // Links shared to /community#wake-up-call (etc.) open that section.
   const hash = window.location.hash.slice(1);
   if (hash) {
@@ -319,49 +269,4 @@ const tiers = [
       requestAnimationFrame(() => scrollToPanel(target));
     }
   }
-
-  const waitlistForm = document.querySelector<HTMLFormElement>('.waitlist-form');
-  const successPanel = document.querySelector<HTMLElement>('.community-waitlist .form-success');
-
-  waitlistForm?.addEventListener('submit', async (event) => {
-    event.preventDefault();
-
-    const submitButton = waitlistForm.querySelector<HTMLButtonElement>('button[type="submit"]');
-    const status = waitlistForm.querySelector<HTMLElement>('.form-status');
-    if (!submitButton || !status) return;
-
-    submitButton.disabled = true;
-    submitButton.textContent = 'Sending…';
-    status.textContent = '';
-    status.classList.remove('form-status--error');
-
-    try {
-      const response = await fetch(waitlistForm.action, {
-        method: 'POST',
-        body: new FormData(waitlistForm),
-        headers: { Accept: 'application/json' }
-      });
-      const result = await response.json();
-
-      if (!response.ok || !result.success) {
-        throw new Error(result.message || 'Unable to join the waitlist.');
-      }
-
-      waitlistForm.reset();
-      waitlistForm.hidden = true;
-      if (successPanel) {
-        successPanel.hidden = false;
-        successPanel.querySelector<HTMLElement>('.form-success__title')?.focus();
-        successPanel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-      }
-    } catch (error) {
-      status.textContent = error instanceof Error
-        ? error.message
-        : 'Unable to join the waitlist. Please try again.';
-      status.classList.add('form-status--error');
-    } finally {
-      submitButton.disabled = false;
-      submitButton.textContent = 'Join the Waitlist';
-    }
-  });
 </script>
