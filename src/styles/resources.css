@@ -184,6 +184,16 @@
   color: var(--cream);
 }
 
+.coming-soon a {
+  color: var(--desert-sand);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.coming-soon a:hover {
+  color: var(--cream);
+}
+
 /* ---- "A Meditation Made for You" closing invitation ---- */
 
 .coming-soon--after-invite {

@@ -2,7 +2,10 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PageHeader from '../components/PageHeader.astro';
 import QuoteBanner from '../components/QuoteBanner.astro';
+import { site } from '../data/site';
 import '../styles/resources.css';
+
+const { mailingListUrl } = site.contact;
 
 const podcasts = [
   {
@@ -204,7 +207,7 @@ const tools = [
 
         <div class="section-inner coming-soon coming-soon--after-invite">
           <h3>More Resources Coming Soon</h3>
-          <p>Additional tools, writings, and offerings are in development. Subscribe to stay connected.</p>
+          <p>Additional tools, writings, and offerings are in development. <a href={mailingListUrl} target="_blank" rel="noopener noreferrer">Subscribe to stay connected.</a></p>
         </div>
       </section>
     </main>
