@@ -56,6 +56,35 @@ const tiers = [
     ]
   }
 ];
+
+const faqs = [
+  {
+    q: 'Is this online?',
+    a: 'Yes. Live sessions and community calls happen on Zoom, and the Re-Membership also gathers on Telegram and by email. Women anywhere can join.'
+  },
+  {
+    q: 'When does it start?',
+    a: 'I’m gathering interest now. Wake Up Call begins once there’s a full circle of about eight women, and the Re-Membership opens once there are enough of us to make it a real community. Joining the waitlist is the best way to help that happen, and you’ll be the first to hear.'
+  },
+  {
+    q: 'Does joining the waitlist commit me to anything?',
+    a: 'No. It simply lets me know you’re interested.'
+  },
+  {
+    q: 'Is this therapy?',
+    a: 'No. These are guided healing and community spaces, not psychotherapy.'
+  }
+];
+
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faqs.map((item) => ({
+    '@type': 'Question',
+    name: item.q,
+    acceptedAnswer: { '@type': 'Answer', text: item.a }
+  }))
+};
 ---
 
 <BaseLayout
@@ -90,6 +119,9 @@ const tiers = [
       <section class="section surface-alt community-ways-section" aria-labelledby="community-ways-title">
         <div class="section-inner community-ways">
           <h2 id="community-ways-title" class="heading-section text-center">Two Ways to Join Me</h2>
+          <p class="community-ways__intro text-center">
+            Both offerings are fully online and open to women anywhere. Live gatherings happen on Zoom.
+          </p>
           <div class="community-ways__grid">
             <article class="community-way">
               <p class="community-label">Group Sessions</p>
@@ -99,8 +131,8 @@ const tiers = [
                 An intensive, structured 8-week group. Each week we meet live for an hour, and you show up fully.
                 It can stand on its own or pair beautifully with one-on-one guided healing.
               </p>
-              <p class="community-way__facts">8 weeks · Live weekly sessions · Small cohort</p>
-              <p class="community-way__status">Next group forming</p>
+              <p class="community-way__facts">8 weeks · Live on Zoom · Small group</p>
+              <p class="community-way__status">Waitlist open</p>
               <div class="community-way__actions">
                 <button class="community-more" type="button" aria-expanded="false" aria-controls="wake-up-call">
                   Learn more <span aria-hidden="true">+</span>
@@ -118,8 +150,8 @@ const tiers = [
                 A lighter-touch, ongoing community. Monthly practices, astrology and the Telegram community,
                 with the option of weekly community calls.
               </p>
-              <p class="community-way__facts">Monthly · Join anytime · Two levels</p>
-              <p class="community-way__status">Opening soon</p>
+              <p class="community-way__facts">Telegram community · Monthly practices by email · Optional weekly Zoom</p>
+              <p class="community-way__status">Waitlist open</p>
               <div class="community-way__actions">
                 <button class="community-more" type="button" aria-expanded="false" aria-controls="re-membership">
                   Learn more <span aria-hidden="true">+</span>
@@ -220,12 +252,30 @@ const tiers = [
             <a class="cta-button cta-button--outline" href={reMembershipWaitlistUrl} target="_blank" rel="noopener noreferrer">
               Join the Re-Membership Waitlist
             </a>
+            <p class="community-waitlist__note">No spam, just one email when doors are opening.</p>
           </div>
         </div>
       </section>
       </div>
+
+      <!-- FAQ (always visible) -->
+      <section class="section surface-base community-faq" aria-labelledby="community-faq-title">
+        <div class="section-inner community-faq__inner">
+          <h2 id="community-faq-title" class="heading-section text-center">Questions</h2>
+          <dl class="community-faq__list">
+            {faqs.map((item) => (
+              <div class="community-faq__item">
+                <dt class="heading-card heading-card--sm">{item.q}</dt>
+                <dd>{item.a}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+      </section>
     </main>
   </div>
+
+  <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
 
   <QuoteBanner quote={`"We're all just walking each other home."`} author="— Ram Dass" />
 </BaseLayout>

@@ -119,6 +119,14 @@
   text-transform: uppercase;
 }
 
+.community-ways .community-ways__intro {
+  max-width: 34rem;
+  margin: 1rem auto 0;
+  color: var(--charcoal);
+  font-size: var(--text-body-lg);
+  line-height: var(--leading-body-lg);
+}
+
 /* "Learn more" + "Join the waitlist" row at the bottom of each card. */
 .community-way__actions {
   display: flex;
@@ -456,4 +464,46 @@
   .community-tier {
     padding: 2.25rem 1.35rem 1.5rem;
   }
+}
+
+/* ---- Waitlist reassurance + FAQ ---- */
+
+.community-waitlist .community-waitlist__note {
+  margin: 1rem 0 0;
+  color: var(--moss);
+  font-size: var(--text-sm);
+  font-style: italic;
+}
+
+.community-faq {
+  border-top: var(--divider);
+}
+
+.community-faq__inner {
+  max-width: 760px;
+}
+
+.community-faq__list {
+  margin: clamp(1.75rem, 4vw, 2.5rem) 0 0;
+}
+
+.community-faq__item {
+  padding: 1.5rem 0;
+  border-top: var(--divider);
+}
+
+.community-faq__item:first-child {
+  border-top: 0;
+  padding-top: 0;
+}
+
+.community-faq__item dt {
+  margin: 0 0 0.5rem;
+}
+
+.community-faq__item dd {
+  margin: 0;
+  font-size: var(--text-body);
+  font-weight: 300;
+  line-height: var(--leading-body);
 }
