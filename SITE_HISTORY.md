@@ -12,6 +12,16 @@ You can also roll back yourself in the Vercel dashboard: **Deployments**, pick t
 
 ---
 
+## December 3, 2026: Easier to find on Google
+
+- **Bookmark:** `live-2026-12-03`
+- **See it:** https://revealandremember-7etd9e5uh-emfoxghs-projects.vercel.app (may ask you to sign in to Vercel)
+- **What changed:**
+  - The homepage title in Google results and browser tabs now reads "Emily Fox, PsyD | Reveal & Remember: Guided Healing for Women", and the About page title reads "About Emily Fox, PsyD"
+  - Links shared in WhatsApp or texts show a new, shorter description with Emily's name near the start
+  - Google can now find a list of every page (a sitemap) to submit in Google Search Console
+  - The site consistently tells Google its address is www.revealandremember.com
+
 ## December 2, 2026: Resources page refresh and custom meditations
 
 - **Bookmark:** `live-2026-12-02`
