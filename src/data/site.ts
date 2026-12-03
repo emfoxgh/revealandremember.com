@@ -1,8 +1,8 @@
 export const site = {
   name: 'R&R: Reveal & Remember',
   description:
-    'Reveal & Remember offers virtual guided healing for women with Emily Fox, PsyD: online sessions via Zoom, for women anywhere who are ready to come home to themselves.',
-  siteUrl: 'https://revealandremember.com',
+    'Virtual guided healing for women with Emily Fox, PsyD. Online sessions over Zoom, for women anywhere who are ready to come home to themselves.',
+  siteUrl: 'https://www.revealandremember.com',
   ogImage: '/images/rr-logo-no-text-updated.png',
   themeColor: '#fff8f0',
   calendlyUrl: 'https://calendly.com/revealandremember/20min-consultation',

@@ -7,11 +7,13 @@ import '../styles/global.css';
 
 interface Props {
   title?: string;
+  // Use fullTitle to set the whole browser-tab/Google title yourself (no " | site name" added).
+  fullTitle?: string;
   description?: string;
 }
 
-const { title, description = site.description } = Astro.props;
-const pageTitle = title ? `${title} | ${site.name}` : site.name;
+const { title, fullTitle, description = site.description } = Astro.props;
+const pageTitle = fullTitle ?? (title ? `${title} | ${site.name}` : site.name);
 const canonicalUrl = new URL(Astro.url.pathname, Astro.site ?? site.siteUrl).toString();
 const ogImageUrl = new URL(site.ogImage, Astro.site ?? site.siteUrl).toString();
 ---
