@@ -190,6 +190,11 @@
   color: var(--desert-sand);
 }
 
+.work-section .work-note {
+  margin: 0;
+  text-align: center;
+}
+
 @keyframes slowZoom {
   from {
     transform: scale(1);
