@@ -12,6 +12,16 @@ You can also roll back yourself in the Vercel dashboard: **Deployments**, pick t
 
 ---
 
+## December 19, 2026: Homepage with Dr. Emily Fox
+
+- **Bookmark:** `live-2026-12-19`
+- **See it:** https://revealandremember-o6qsqomvp-emfoxghs-projects.vercel.app (may ask you to sign in to Vercel)
+- **What changed:**
+  - The homepage subtitle now reads "Reveal & Remember: Guided Healing with Dr. Emily Fox", and the browser tab / Google title reads "Reveal & Remember: Guided Healing for Women with Dr. Emily Fox"
+  - Small wording updates in the intro ("this is the place for you"), "Why I Do This Work", and the Guided Healing "What It Is" box ("meditative", "locate and heal")
+  - Removed the "crossroads" line from "This May Be for You If…" and the quotation marks around "Guided by me, determined by you."
+  - "Group offerings and community coming soon." now has a "Join the waitlist →" link to the Community page
+
 ## December 3, 2026: Easier to find on Google
 
 - **Bookmark:** `live-2026-12-03`
